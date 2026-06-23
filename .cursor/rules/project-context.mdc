@@ -1,0 +1,37 @@
+---
+description: 项目上下文与版本迭代规范 — AI 接入本项目时必读
+alwaysApply: true
+---
+
+# shuiyin 项目上下文
+
+## 首次接入：按顺序阅读
+
+1. `docs/AI_CONTEXT.md` — 当前版本、阶段、已实现、关键决策（**最先读**）
+2. `docs/CHANGELOG.md` — 最近版本变更
+3. `docs/REQUIREMENTS.md` — 需求 ID 与状态
+4. `docs/PROJECT_PLAN.md` — 架构细节（需要时再读）
+
+不要假设代码已存在；以 `AI_CONTEXT.md` 的「目录现状」为准。
+
+## 用户提出新需求时
+
+按 `docs/VERSIONING.md` 执行：
+
+1. 在 `docs/REQUIREMENTS.md` 新增/更新需求（REQ-0XX）
+2. 架构变更则同步 `docs/PROJECT_PLAN.md`
+3. 开发完成后：
+   - 新建 `docs/iterations/YYYY-MM-DD-简述.md`
+   - 更新 `docs/CHANGELOG.md`
+   - 刷新 `docs/AI_CONTEXT.md`（版本号、已实现、最近变更摘要）
+
+## 关键约束（MVP）
+
+- 小程序从**本地相册**选视频（`chooseMedia`，仅 album）
+- 视频处理在**服务端**（FFmpeg），非前端
+- 技术栈：Taro + FastAPI + Celery + Redis + MinIO + Docker Compose
+- 低成本优先，AI 功能为后期可选
+
+## 需求引用
+
+讨论或实现时使用需求 ID（如 REQ-003），便于与 CHANGELOG、iterations 追溯。
